@@ -18,6 +18,7 @@ esac
 
 #===== Exports =====#
 
+export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.config/bin:$PATH"
 
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -28,7 +29,6 @@ export ZSH="$XDG_CONFIG_HOME/zsh/oh-my-zsh"
 export ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump"
 
 export NVM_DIR="$XDG_CONFIG_HOME/nvm"
-export PYENV_ROOT="$HOME/.pyenv"
 export CARGO_ROOT="$HOME/.cargo"
 export DOTNET_ROOT="$HOME/.dotnet"
 
@@ -58,7 +58,7 @@ bindkey -e
 #===== Oh-my-zsh =====#
 
 ZSH_THEME="af-magic"
-plugins=(git docker golang kubectl zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 source "$ZSH/oh-my-zsh.sh"
 
 #===== Misc =====#
@@ -66,10 +66,9 @@ source "$ZSH/oh-my-zsh.sh"
 source <(fzf --zsh)
 [[ -f "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 [[ -f "$CARGO_ROOT/env" ]] && source "$CARGO_ROOT/env"
-[[ -d "$PYENV_ROOT/bin" ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 [[ -d "$DOTNET_ROOT" ]] && export PATH="$DOTNET_ROOT:$PATH"
 [[ -d "$DOTNET_ROOT/tools" ]] && export PATH="$DOTNET_ROOT/tools:$PATH"
-command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init -)"
+[[ -d "$HOME/go/bin" ]] && export PATH="$HOME/go/bin:$PATH"
 
 if [[ "$OS" == "wsl" ]]; then
     # Workaround WSL error: "nice(5) failed: operation not permitted"
@@ -154,3 +153,6 @@ alias cbu='cargo build --all-targets'
 alias ccl='cargo clean'
 alias cad='cargo add'
 alias cte='cargo test -- --nocapture'
+
+alias gbu='go build'
+alias gmt='go mod tidy'
